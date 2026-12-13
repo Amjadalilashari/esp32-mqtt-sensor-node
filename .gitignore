@@ -1,0 +1,4 @@
+.pio/
+.vscode/
+include/web_assets.h
+__pycache__/

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensor node</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="19.5" r="1.6" fill="currentColor"/></svg>
+    <div>
+      <h1 id="node-id">Sensor node</h1>
+      <p class="sub" id="subtitle">ESP32 · MQTT</p>
+    </div>
+  </div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="overview">Overview</button>
+    <button role="tab" aria-selected="false" data-tab="settings">Settings</button>
+    <button role="tab" aria-selected="false" data-tab="firmware">Firmware</button>
+  </nav>
+  <div class="top-right">
+    <span class="pill" id="mqtt-pill"><i></i><span>…</span></span>
+    <button class="icon-btn" id="theme" title="Switch light / dark" aria-label="Switch light or dark theme">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <div class="banner" id="banner" hidden></div>
+
+  <section id="tab-overview">
+    <div class="tiles" id="tiles"></div>
+    <div class="grid halves">
+      <article class="card"><div class="card-head"><h2>Temperature</h2><span class="unit">°C</span></div><div class="chart" id="chart-temp"></div></article>
+      <article class="card"><div class="card-head"><h2>Relative humidity</h2><span class="unit">%</span></div><div class="chart" id="chart-rh"></div></article>
+    </div>
+    <div class="grid two-one">
+      <article class="card"><div class="card-head"><h2>Connection</h2></div><dl class="stats cols" id="conn"></dl></article>
+      <article class="card"><div class="card-head"><h2>System</h2></div><dl class="stats" id="sys"></dl></article>
+    </div>
+  </section>
+
+  <section id="tab-settings" hidden>
+    <article class="card narrow">
+      <form id="settings" class="form" autocomplete="off">
+        <h2>Wi-Fi</h2>
+        <label>Network name <input name="wifi_ssid" maxlength="32"></label>
+        <label>Password <input name="wifi_pass" type="password" maxlength="64" placeholder="unchanged"></label>
+        <h2>MQTT</h2>
+        <label>Broker <input name="mqtt_uri" maxlength="95" placeholder="mqtt://192.168.1.10:1883" required></label>
+        <label>User <input name="mqtt_user" maxlength="32"></label>
+        <label>Password <input name="mqtt_pass" type="password" maxlength="64" placeholder="unchanged"></label>
+        <label>Base topic <input name="base_topic" maxlength="32" required></label>
+        <label class="check"><input type="checkbox" name="ha_discovery"> Announce to Home Assistant (MQTT discovery)</label>
+        <h2>Sampling</h2>
+        <label>Interval, seconds <input name="interval_s" type="number" min="2" max="3600" required></label>
+        <label>Deep sleep, seconds <input name="sleep_s" type="number" min="0" max="43200" required></label>
+        <p class="hint">With deep sleep above 0 the node wakes, publishes and sleeps again (battery mode). The web page is then only available if you hold BOOT while resetting.</p>
+        <div class="buttons"><button class="btn primary" type="submit">Save and restart</button></div>
+        <p class="form-msg" id="settings-msg" role="status"></p>
+      </form>
+    </article>
+  </section>
+
+  <section id="tab-firmware" hidden>
+    <article class="card narrow">
+      <h2>Firmware</h2>
+      <dl class="stats" id="fw-info"></dl>
+      <form id="ota" class="form">
+        <label>Upload image <input type="file" name="bin" accept=".bin" required></label>
+        <div class="progress" hidden><span></span></div>
+        <div class="buttons"><button class="btn primary" type="submit">Update</button></div>
+        <p class="form-msg" id="ota-msg" role="status"></p>
+      </form>
+      <h2>Device</h2>
+      <div class="buttons left">
+        <button class="btn" id="identify">Blink LED</button>
+        <button class="btn" id="restart">Restart</button>
+      </div>
+    </article>
+  </section>
+</main>
+
+<footer>esp32-mqtt-sensor-node</footer>
+<div class="tooltip" id="tooltip" role="status" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
